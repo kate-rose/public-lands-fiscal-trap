@@ -24,13 +24,16 @@ Per-cell source notes also live inline in `counties.json` (`federalLandBasis`, `
 | Headwaters Economics — PILT proposal / county-payments research | "rural counties are limited by their population…" |
 | 31 U.S.C. §6902, §6904–6905 | statutory basis; school-district pass-through exceptions |
 
-## To close the known gaps (see brief §6)
+## Gap status (see brief §6)
 
-- **Consistent federal-land %** → CRS R42346 (*Federal Land Ownership by State/county*) or USGS PAD-US county tables. Highest-priority fix.
-- **Stevens & Chelan SRS $** → WA State Treasurer Federal Forest Receipts records + USFS ASR FY2023 spreadsheet.
-- **Exact FY2023 SRS for Ferry / Pend Oreille / Jefferson / Okanogan** → USFS ASR FY2023 county spreadsheet.
-- **Skamania 80% / 5.1%-of-budget** → Skamania County Assessor acreage page + county budget.
-- **§6902 ceiling calc per county** → run both PILT alternatives to upgrade "likely" → "yes/no".
+**Closed 2026-07-10 (primary sources):**
+- ✅ **FY2023 SRS, all core + Stevens/Chelan** → USFS ASR-18-01 "Final Title I, II, III Report PNF" (`final-2023-18-01-report.pdf`, pp. 110–113, WASHINGTON (53) section), verified to the penny; sits inside the WA state total $17,599,155.86.
+- ✅ **Exact Okanogan/Chelan PILT** → DOI PILT tool (`pilt.doi.gov/counties.cfm?term=county&state_code=WA&fiscal_yr=2024`).
+- ✅ **Skamania official federal % + budget** → County Assessor "Acreage Breakdown" (77.8%; 2012 doc, via Wayback 2026-02-25) + Resolution 2024-39 (2025 adopted budget $64,335,196 all-funds / $18,366,674 Current Expense). SRS share corrected to 4.05% (all-funds) / 14.2% (Current Expense).
+
+**Still open:**
+- ⏳ **Consistent federal-land %** across all 14 counties → USGS PAD-US county tables / Headwaters EPS (CRS R42346 for cross-check). Highest-priority remaining fix; in progress.
+- ⏳ **§6902 ceiling calc** for Okanogan & Kittitas → run both PILT alternatives to upgrade "likely" → "yes/no".
 
 ## County-impact reporting (medium-confidence, narrative)
 

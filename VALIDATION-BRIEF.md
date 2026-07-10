@@ -26,7 +26,7 @@ A specific set of Washington counties are caught in **three interacting fiscal t
 
 ## 2. The mechanism ("the triple pinch")
 
-**Pinch 1 — the land lock.** A large share of the county is untaxable federal land, so the local property-tax base is a sliver of the county's actual area. (Skamania: ~80% federal.)
+**Pinch 1 — the land lock.** A large share of the county is untaxable federal land, so the local property-tax base is a sliver of the county's actual area. (Skamania: 77.8% federal, per the county assessor.)
 
 **Pinch 2 — the SRS cliff.** These counties depend on SRS / the historic 25% national-forest timber payment for county roads *and* school districts. SRS is not permanent law; it lapsed for FY2024, and nationally revenue-share payments fell ~63% ($281.0M → $103.9M) before the December 2025 reauthorization (P.L. 119-58) restored it **only through FY2026.** The revenue is a cliff, not a floor.
 
@@ -40,17 +40,18 @@ A specific set of Washington counties are caught in **three interacting fiscal t
 
 Applying all three conditions — high federal land **and** SRS-dependent **and** population small enough that the PILT ceiling binds — yields six Washington counties. These are the ones for whom losing SRS opens a hole PILT legally cannot fill:
 
-| County | Pop. | Federal land | Last full SRS (FY23) | PILT (recent) | PILT ceiling binds? | U.S. House |
+| County | Pop. | Federal land | Last full SRS (FY23) | PILT (FY24) | PILT ceiling binds? | U.S. House |
 |---|--:|--:|--:|--:|:--:|---|
-| **Skamania** | 12,150 | ~80% | $2,607,778 | $485,632 | **yes** | GP (D-3) |
-| **Okanogan** | 42,104 | ~70%¹ | ~$1.58M | ~$3.3M | likely | Newhouse (R-4) |
-| **Jefferson** | 33,825 | ~60% | ~$816K² | $2,021,851 | **yes** | Randall (D-6) |
-| **Ferry** | 7,178 | ~60%¹ | ~$755K² | $1,062,493 | **yes** | Baumgartner (R-5) |
+| **Skamania** | 12,150 | 77.8%\* | $2,607,778 | $485,632 | **yes** | GP (D-3) |
+| **Okanogan** | 42,104 | ~70%¹ | $1,975,154 | $3,357,134 | likely | Newhouse (R-4) |
+| **Jefferson** | 33,825 | ~60% | $993,328 | $1,924,619 | **yes** | Randall (D-6) |
+| **Ferry** | 7,178 | ~60%¹ | $883,886 | $1,062,493 | **yes** | Baumgartner (R-5) |
 | **Kittitas** | 44,337 | ~42% | $557,918 | $1,412,737 | likely | Schrier (D-8) |
-| **Pend Oreille** | 13,401 | ~59% | ~$707K² | $1,443,670 | **yes** | Baumgartner (R-5) |
+| **Pend Oreille** | 13,401 | ~59% | $834,589 | $1,443,670 | **yes** | Baumgartner (R-5) |
 
-¹ Higher figure counts reservation/BLM/state; National-Forest-only share is lower (see §5).
-² FY2025 (post-reauthorization) figure; exact FY2023 pre-lapse total not yet pulled for these three.
+All SRS figures are FY2023 pre-lapse totals from the primary USFS source (ASR-18-01), verified to the penny; all PILT figures are FY2024 from the DOI tool.
+\* Skamania is the official assessor figure; the other federal-land shares are being standardized to one source (see §6, the priority gap).
+¹ Higher figure counts reservation/BLM/state; the National-Forest-only share is lower (Okanogan 44.6% NFS, Ferry 33.8% NFS).
 
 **Why the boundary is where it is.** SRS-dependent counties with populations *above* the ceiling threshold (Lewis 82K, Chelan 79K, Clallam 77K, Cowlitz 115K — and Stevens, whose $756K payment sits far below its $4.26M ceiling) are hurt by the SRS cliff but are **not** PILT-trapped: their backstop *can* rise. And federal-land-poor counties (Wahkiakum, Pacific — zero national forest) get no SRS at all; their real fiscal stress runs through *state* DNR timber, a rhyming but distinct problem. Excluding both groups is what makes the six a defensible bloc rather than "all rural counties."
 
@@ -75,13 +76,13 @@ The six span **five congressional districts and both parties** — three Democra
 
 ## 6. Known limitations — read these first
 
-These are stated up front on purpose; validation should target them:
+Stated up front on purpose; validation should target them. Items 2–4 were **closed** in a 2026-07-10 verification pass; items 1 and 5 remain open.
 
-1. **Federal-land % is not apples-to-apples.** Some values are National-Forest-System-only (understate total federal share: Okanogan 44.6% NFS vs ~70% all-public; Ferry 33.8% NFS vs ~60% with reservation); others are all-federal or derived from PILT entitlement acres (a lower bound). A single consistent source (CRS R42346 or USGS PAD-US county tables) would fix this and is the **most important methodological gap.**
-2. **Three SRS cells are open.** Stevens and Chelan per-county SRS dollars were not retrieved (they live in WA State Treasurer Federal Forest Receipts records + the USFS ASR FY2023 spreadsheet). Ferry / Pend Oreille / Jefferson / Okanogan show FY2025 figures; their exact FY2023 pre-lapse totals are not yet pulled.
-3. **Skamania's headline figures are news-sourced.** The ~80% federal and 5.1%-of-budget numbers want confirmation from the county assessor and the county budget respectively.
-4. **Okanogan / Chelan PILT are news-rounded**; exact values are one query away at pilt.doi.gov.
-5. **PILT-ceiling "binds" is asserted, not always computed.** For four counties the payment-vs-ceiling gap confirms it; for Okanogan and Kittitas it is inferred from population < 50,000 and large acreage. Running the actual §6902 two-alternative calculation for each would upgrade "likely" to "yes/no."
+1. **(OPEN — the priority) Federal-land % is not yet from one consistent source.** Some values are National-Forest-System-only (understate total federal share: Okanogan 44.6% NFS vs ~70% all-public; Ferry 33.8% NFS vs ~60% with reservation); others are all-federal or derived from PILT entitlement acres. Skamania is now **official at 77.8%** (2012 county assessor doc; 79.35% counting USFS-held CRGNSA acquisitions). A single consistent USGS PAD-US / Headwaters-EPS pull across all 14 counties is in progress and is the **most important remaining methodological gap.**
+2. **(CLOSED) FY2023 pre-lapse SRS** for all six core counties is now retrieved to the penny from the primary USFS source (ASR-18-01): Skamania $2,607,778 · Okanogan $1,975,154 · Jefferson $993,328 · Ferry $883,886 · Pend Oreille $834,589 · Kittitas $557,918. These *replace* the earlier FY2025 rounded figures.
+3. **(CLOSED — with a correction worth flagging) Skamania's headline figures.** Federal share is now the official 77.8%. The SRS-as-share-of-budget was **wrong as previously stated**: "~5.1%" matched no real denominator. Corrected — SRS $2,607,778 against the 2025 adopted **all-funds** budget ($64,335,196) = **4.05%**; against the **Current Expense (operating) fund** alone ($18,366,674) = **14.2%**. The dataset now carries both, denominator stated. (Catching this is exactly what the brief exists to invite.)
+4. **(CLOSED) Exact PILT** pulled from the DOI tool: Okanogan FY2024 $3,357,134 (FY2025 $3,442,381); Chelan FY2024 $3,896,359 (FY2025 $4,023,981).
+5. **(OPEN) PILT-ceiling "binds" is asserted, not always computed.** For the four smallest core counties the payment-vs-ceiling gap confirms it; for Okanogan and Kittitas it is inferred from population < 50,000 and large acreage. Running the actual §6902 two-alternative calculation for each would upgrade "likely" to "yes/no."
 
 ---
 
