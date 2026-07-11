@@ -188,13 +188,13 @@ const COUNTIES = [
   {n:"Skamania",core:1,pop:12150,fedPct:80,pubPct:89,fedAcres:847012,srs23:2607778,srsFall:308000,pilt24:485632,pilt25:702657,rep:"Gluesenkamp Perez (D-3)",impact:"Wind River Middle School closed; 20+ school staff and 2 deputies cut."},
   {n:"Okanogan",core:1,pop:42104,fedPct:47,pubPct:58,fedAcres:1568945,srs23:1975154,srsFall:178200,pilt24:3357134,pilt25:3442381,rep:"Newhouse (R-4)",impact:"$2.5M budget hole; Public Works to lay off 7."},
   {n:"Jefferson",core:1,pop:33825,fedPct:61,pubPct:80,fedAcres:703279,srs23:993328,srsFall:235600,pilt24:1924619,pilt25:2021851,rep:"Randall (D-6)",impact:"705,000 federal acres, 34,000 people; payment fell 71%."},
-  {n:"Ferry",core:1,pop:7178,fedPct:34,pubPct:37,fedAcres:485198,srs23:883886,srsFall:179500,pilt24:1062493,pilt25:null,rep:"Baumgartner (R-5)",impact:"Tiniest county in the bloc; payment fell 76%."},
-  {n:"Kittitas",core:1,pop:44337,fedPct:34,pubPct:66,fedAcres:494931,srs23:557918,srsFall:null,pilt24:1412737,pilt25:null,rep:"Schrier (D-8)",impact:"Also one of WA's highest search-and-rescue counties."},
-  {n:"Pend Oreille",core:1,pop:13401,fedPct:59,pubPct:63,fedAcres:530204,srs23:834589,srsFall:332800,pilt24:1443670,pilt25:null,rep:"Baumgartner (R-5)",impact:"~$250K of SRS ≈ 3% of the road fund; payment fell 53%."},
-  {n:"Lewis",core:0,pop:82149,fedPct:31,pubPct:38,fedAcres:480457,srs23:1797901,srsFall:276153,pilt24:890218,pilt25:null,rep:"Gluesenkamp Perez (D-3)",impact:"SRS fell 85%; road repairs on ~1,200 mi delayed."},
+  {n:"Ferry",core:1,pop:7178,fedPct:34,pubPct:37,fedAcres:485198,srs23:883886,srsFall:179500,pilt24:1062493,pilt25:1055549,rep:"Baumgartner (R-5)",impact:"Tiniest county in the bloc; payment fell 76%."},
+  {n:"Kittitas",core:0,pop:44337,fedPct:34,pubPct:66,fedAcres:494931,srs23:557918,srsFall:null,pilt24:1412737,pilt25:1545284,rep:"Schrier (D-8)",impact:"Also one of WA's highest search-and-rescue counties."},
+  {n:"Pend Oreille",core:1,pop:13401,fedPct:59,pubPct:63,fedAcres:530204,srs23:834589,srsFall:332800,pilt24:1443670,pilt25:1456871,rep:"Baumgartner (R-5)",impact:"~$250K of SRS ≈ 3% of the road fund; payment fell 53%."},
+  {n:"Lewis",core:0,pop:82149,fedPct:31,pubPct:38,fedAcres:480457,srs23:1797901,srsFall:276153,pilt24:890218,pilt25:920564,rep:"Gluesenkamp Perez (D-3)",impact:"SRS fell 85%; road repairs on ~1,200 mi delayed."},
   {n:"Chelan",core:0,pop:79074,fedPct:81,pubPct:85,fedAcres:1516391,srs23:1341494,srsFall:null,pilt24:3896359,pilt25:4023981,rep:"Schrier (D-8)",impact:"Roads/NR −$579K; three school districts −$393K."},
   {n:"Clallam",core:0,pop:77155,fedPct:46,pubPct:61,fedAcres:512570,srs23:null,srsFall:170200,pilt24:1346072,pilt25:null,rep:"Randall (D-6)",impact:"Payment fell 79%; high search-and-rescue load (Olympic)."},
-  {n:"Stevens",core:0,pop:46445,fedPct:18,pubPct:28,fedAcres:283242,srs23:367673,srsFall:null,pilt24:755907,pilt25:null,rep:"Baumgartner (R-5)",impact:"SRS-dependent, but population above the PILT ceiling."},
+  {n:"Stevens",core:0,pop:46445,fedPct:18,pubPct:28,fedAcres:283242,srs23:367673,srsFall:null,pilt24:755907,pilt25:774770,rep:"Baumgartner (R-5)",impact:"SRS-dependent, but population above the PILT ceiling."},
   {n:"Klickitat",core:0,pop:22735,fedPct:4,pubPct:14,fedAcres:42468,srs23:null,srsFall:9304,pilt24:137607,pilt25:null,rep:"Newhouse (R-4)",impact:"Low federal-forest share; modest SRS exposure (~$50K)."},
   {n:"Cowlitz",core:0,pop:114500,fedPct:5,pubPct:18,fedAcres:34908,srs23:123731,srsFall:null,pilt24:41675,pilt25:null,rep:"Gluesenkamp Perez (D-3)",impact:"Modest SRS; population far above the ceiling."},
   {n:"Pacific",core:0,pop:23365,fedPct:3,pubPct:19,fedAcres:16413,srs23:0,srsFall:0,pilt24:8661,pilt25:null,rep:"Gluesenkamp Perez (D-3)",impact:"No national forest → no SRS. Stress runs through state timber."},
@@ -209,7 +209,7 @@ const usdK=n=> n==null? "—" : "$"+(n>=1e6? (n/1e6).toFixed(2)+"M" : Math.round
 function buildPick(){
   const p=$("pick");
   p.innerHTML="";
-  const l1=document.createElement("div"); l1.className="lbl"; l1.textContent="The six counties in all three traps"; p.appendChild(l1);
+  const l1=document.createElement("div"); l1.className="lbl"; l1.textContent="The five counties in all three traps"; p.appendChild(l1);
   const t1=document.createElement("div"); t1.className="tabs core";
   COUNTIES.forEach((c,i)=>{ if(!c.core) return; const b=document.createElement("button");
     b.textContent=c.n; b.dataset.i=i; b.onclick=()=>sel(i); t1.appendChild(b); });
@@ -256,7 +256,8 @@ function render(){
   $("p3h").textContent = "The federal 'rent' didn't rise to catch the fall.";
   if(c.pilt25!=null && c.srs23>0){
     const move=c.pilt25-c.pilt24;
-    $("p3p").innerHTML = "When "+c.n+" lost about <span class='drop'>"+usd(hole)+"</span> in timber money, its federal rent (PILT) went from "+usd(c.pilt24)+" to "+usd(c.pilt25)+" — a rise of just <span class='fig'>"+usd(move)+"</span>. It was supposed to catch a "+usd(hole)+" fall.";
+    const moveTxt = move>1000 ? "a rise of just <span class='fig'>"+usd(move)+"</span>" : move<-1000 ? "it actually <span class='drop'>fell "+usd(-move)+"</span>" : "it <span class='fig'>barely moved</span>";
+    $("p3p").innerHTML = "When "+c.n+" lost about <span class='drop'>"+usd(hole)+"</span> in timber money, its federal rent (PILT) went from "+usd(c.pilt24)+" to "+usd(c.pilt25)+" — "+moveTxt+". Nowhere near enough to catch a "+usd(hole)+" fall.";
   } else if(c.srs23>0){
     $("p3p").innerHTML = c.n+"'s federal rent (PILT) was "+usd(c.pilt24)+" — and it's capped by population, so it can't climb to replace the lost "+usd(hole)+" in timber money.";
   } else {
@@ -304,11 +305,12 @@ function buildP3(c){
   const fall = c.srsFall!=null ? c.srs23-c.srsFall : c.srs23;
   const rise = c.pilt25!=null ? c.pilt25-c.pilt24 : null;
   const topY=42, botY=196, depth=botY-topY, sx0=116, sx1=224, W=340, mid=(sx0+sx1)/2;
-  const frac = rise!=null ? Math.max(0.02, Math.min(1, rise/fall)) : 0;
-  const waterPx = rise!=null ? Math.max(7, frac*depth) : 3;
+  const posRise = rise!=null && rise>1000;
+  const frac = posRise ? Math.max(0.02, Math.min(1, rise/fall)) : 0;
+  const waterPx = posRise ? Math.max(7, frac*depth) : 3;
   const wy = botY - waterPx;
-  const riseA = rise!=null ? "PILT rose "+usdK(rise) : "PILT is capped —";
-  const riseB = rise!=null ? "" : "it can't climb out";
+  const riseA = rise==null ? "PILT is capped —" : rise>1000 ? "PILT rose "+usdK(rise) : rise<-1000 ? "PILT fell "+usdK(-rise) : "PILT barely moved";
+  const riseB = rise==null ? "it can't climb out" : "";
   const S="system-ui,sans-serif", G="Georgia,serif";
   return `
   <svg viewBox="0 0 340 224" width="100%" style="max-width:440px;display:block;margin:12px auto 4px" role="img"

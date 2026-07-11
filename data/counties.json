@@ -18,8 +18,8 @@
       "federalLandPct.basis": "Federal natural-resource land as % of county, from WA JLARC 2015 Exhibit 2 \u2014 ONE consistent source for all 14 counties. Excludes DoD/military and tribal land (noted where it matters). publicLandPct adds state land."
     },
     "knownGaps": [
-      "PILT-ceiling 'binds' is computed for the four smallest core counties; Okanogan and Kittitas are inferred (pop < 50,000 + acreage-rich). Running the 31 USC 6902 two-alternative calc per county would upgrade 'likely' to 'yes/no'. (Only remaining open item.)",
-      "CLOSED 2026-07-10: FY2023 SRS (USFS ASR-18-01, primary), exact Okanogan/Chelan PILT (DOI), Skamania official federal % + budget, AND a consistent federal-land % for all 14 counties (WA JLARC 2015 Exhibit 2). Caveats: JLARC is 2015-vintage (federal forest boundaries change slowly) and counts natural-resource land only."
+      "RESOLVED 2026-07-10: the two 'likely' \u00a76902 ceiling determinations were computed. Okanogan -> YES (entitlement ~$5.76M > ceiling ~$4.0M). Kittitas -> NO (entitlement ~$1.95M << ceiling ~$4.2M; acreage-limited) and reclassified out of the core. Method: standard \u00a76902 Alt-A per-acre rate (~$3.68, FY2024) x PILT-eligible acres, vs a population ceiling anchored to the DOI-reported Stevens ceiling ($4,263,417 @ 46,445). The DOI \u00a76902 detail would confirm the ceilings to the dollar; the margins here are large enough that the yes/no is robust.",
+      "The strict core (federal-heavy + SRS-dependent + PILT-ceiling-binds) is now FIVE: Skamania, Okanogan, Jefferson, Ferry, Pend Oreille. Kittitas is SRS-dependent + high-SAR but acreage-limited (moved to comparison)."
     ]
   },
   "counties": [
@@ -63,12 +63,13 @@
       "srsLapseFallbackUSD": 178200,
       "piltUSD": 3357134,
       "piltFY": "FY2024",
-      "piltCeilingBinds": "likely",
+      "piltCeilingBinds": "yes",
       "coalitionCore": true,
       "impacts": "~$2.5M budget shortfall; Public Works planned to lay off 7; roads/schools each fell from ~$788K to $84,386; broader layoffs projected 2027.",
       "confidence": "medium",
       "piltFY25USD": 3442381,
-      "publicLandPct": 58
+      "publicLandPct": 58,
+      "piltCeilingCalc": "BINDS. \u00a76902 Alt-A entitlement ~= 1,564,693 ac x ~$3.68/ac ~= $5.76M exceeds the population ceiling (~= pop 42,104 x ~$95/capita ~= $4.0M; anchored to the DOI-reported Stevens ceiling $4,263,417 at pop 46,445). In the SRS-lapsed case PILT is capped ~$1.6M below entitlement by population."
     },
     {
       "county": "Jefferson",
@@ -113,7 +114,8 @@
       "coalitionCore": true,
       "impacts": "Tiniest population in the bloc against 493,526 PILT-eligible acres; payment fell 76% during lapse. The purest expression of the population-ceiling injustice.",
       "confidence": "high",
-      "publicLandPct": 37
+      "publicLandPct": 37,
+      "piltFY25USD": 1055549
     },
     {
       "county": "Kittitas",
@@ -129,11 +131,13 @@
       "srsLapseFallbackUSD": null,
       "piltUSD": 1412737,
       "piltFY": "FY2024",
-      "piltCeilingBinds": "likely",
-      "coalitionCore": true,
+      "piltCeilingBinds": "no",
+      "coalitionCore": false,
       "impacts": "Bridges both campaigns: PILT-eligible for the tax bloc AND one of WA's highest-SAR counties (60+ missions/yr, I-90 / Enchantments corridor).",
       "confidence": "high",
-      "publicLandPct": 66
+      "publicLandPct": 66,
+      "piltFY25USD": 1545284,
+      "piltCeilingCalc": "Does NOT bind. Entitlement ~= 529,139 ac x ~$3.68/ac ~= $1.95M is far below the population ceiling (~= pop 44,337 x ~$95/capita ~= $4.2M). Kittitas is ACREAGE-limited, not population-limited: SRS-dependent and high-SAR, but not PILT-trapped. RECLASSIFIED from core to comparison."
     },
     {
       "county": "Pend Oreille",
@@ -155,7 +159,8 @@
       "coalitionCore": true,
       "impacts": "Budgets ~$250K of SRS as ~3% of its road fund; payment fell 53% during lapse.",
       "confidence": "high",
-      "publicLandPct": 63
+      "publicLandPct": 63,
+      "piltFY25USD": 1456871
     },
     {
       "county": "Stevens",
@@ -176,7 +181,8 @@
       "coalitionCore": false,
       "impacts": "SRS-dependent (Colville forest) but its own SRS $ figure not retrieved; ceiling does not bind. No specific closure documented.",
       "confidence": "medium",
-      "publicLandPct": 28
+      "publicLandPct": 28,
+      "piltFY25USD": 774770
     },
     {
       "county": "Lewis",
@@ -196,7 +202,8 @@
       "coalitionCore": false,
       "impacts": "SRS fell from ~$1.8M to $276,153 (-85%); ~$700K had funded maintenance on ~1,200 miles of rural road; repairs delayed/canceled. Population above the 50,000 ceiling threshold.",
       "confidence": "high",
-      "publicLandPct": 38
+      "publicLandPct": 38,
+      "piltFY25USD": 920564
     },
     {
       "county": "Chelan",
@@ -239,7 +246,8 @@
       "coalitionCore": false,
       "impacts": "SRS-dependent + high-SAR (Olympic). Commissioner Randy Johnson (visitor-fee / SAR-funding advocate) \u2014 natural anchor for the SEPARATE SAR campaign, not the PILT-trap bloc (population above ceiling). Payment fell 79% during lapse.",
       "confidence": "high",
-      "publicLandPct": 61
+      "publicLandPct": 61,
+      "piltFY25USD": 1399790
     },
     {
       "county": "Klickitat",
