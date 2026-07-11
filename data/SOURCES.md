@@ -31,9 +31,10 @@ Per-cell source notes also live inline in `counties.json` (`federalLandBasis`, `
 - ✅ **Exact Okanogan/Chelan PILT** → DOI PILT tool (`pilt.doi.gov/counties.cfm?term=county&state_code=WA&fiscal_yr=2024`).
 - ✅ **Skamania official federal % + budget** → County Assessor "Acreage Breakdown" (77.8%; 2012 doc, via Wayback 2026-02-25) + Resolution 2024-39 (2025 adopted budget $64,335,196 all-funds / $18,366,674 Current Expense). SRS share corrected to 4.05% (all-funds) / 14.2% (Current Expense).
 
+- ✅ **Consistent federal-land % (all 14 counties)** → WA JLARC 2015 *Economic Impact of Public Lands*, Exhibit 2 "State and federal natural resource land acreage by county" (leg.wa.gov/jlarc/reports/2015/PublicLandsEcon/). One methodology for every county; `publicLandPct` field adds state land. Caveats: 2015 vintage; natural-resource basis (excludes DoD/military + tribal — noted per county).
+
 **Still open:**
-- ⏳ **Consistent federal-land %** across all 14 counties → USGS PAD-US county tables / Headwaters EPS (CRS R42346 for cross-check). Highest-priority remaining fix; in progress.
-- ⏳ **§6902 ceiling calc** for Okanogan & Kittitas → run both PILT alternatives to upgrade "likely" → "yes/no".
+- ⏳ **§6902 ceiling calc** for Okanogan & Kittitas → run both PILT alternatives to upgrade "likely" → "yes/no". (The last remaining item; a bounded hand-calc, not a data pull.)
 
 ## County-impact reporting (medium-confidence, narrative)
 
