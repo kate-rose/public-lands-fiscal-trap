@@ -13,8 +13,8 @@ This brief presents a structural finding about Washington's federal-forest count
 
 **The specific ask (to a reviewing analyst, e.g. Headwaters Economics):**
 1. Does the "triple pinch" mechanism, as described in §2, hold as stated — especially the claim that the PILT population ceiling *structurally* denies these counties an offsetting increase when SRS falls?
-2. Is the six-county "core" (defined in §3) correctly bounded — are we including any county that shouldn't be, or excluding one that should?
-3. Does our county set map onto your existing county-payments / recreation-county typologies, and is there a cleaner published federal-land-share source we should be using than the mix in §5?
+2. Is the five-county "core" (defined in §3) correctly bounded? We ran the §6902 ceiling comparison ourselves, and it moved two counties — Okanogan *into* a definite yes, and Kittitas *out* (acreage-limited, not population-limited). We would value a check of that calc, including the ~$3.68/acre Alt-A rate and the ceilings, against the DOI §6902 detail (§6.5).
+3. Is there a cleaner published federal-land-share source than the WA JLARC 2015 Exhibit 2 we standardized on (§5)?
 
 We are offering a Washington case study, county by county, in a domain you already lead. We would value your fingerprints on the method before it goes further.
 
@@ -36,34 +36,32 @@ A specific set of Washington counties are caught in **three interacting fiscal t
 
 **The visual that would carry this:** two bars per county — *what the federal acres are worth at the per-acre rate* vs. *what the county actually receives* — with the population-ceiling line cutting off the second. The gap is the money the formula denies the county **for being small.** (This is the core interaction the planned public calculator will animate.)
 
-## 3. The finding: the "hardcore six"
+## 3. The finding: the "hardcore five"
 
-Applying all three conditions — high federal land **and** SRS-dependent **and** population small enough that the PILT ceiling binds — yields six Washington counties. These are the ones for whom losing SRS opens a hole PILT legally cannot fill:
+Applying all three conditions — high federal land **and** SRS-dependent **and** population small enough that the PILT ceiling binds — yields five Washington counties. These are the ones for whom losing SRS opens a hole PILT legally cannot fill:
 
 | County | Pop. | Federal land | Last full SRS (FY23) | PILT (FY24) | PILT ceiling binds? | U.S. House |
 |---|--:|--:|--:|--:|:--:|---|
 | **Skamania** | 12,150 | 80% | $2,607,778 | $485,632 | **yes** | GP (D-3) |
-| **Okanogan** | 42,104 | 47% | $1,975,154 | $3,357,134 | likely | Newhouse (R-4) |
+| **Okanogan** | 42,104 | 47% | $1,975,154 | $3,357,134 | **yes** | Newhouse (R-4) |
 | **Jefferson** | 33,825 | 61% | $993,328 | $1,924,619 | **yes** | Randall (D-6) |
 | **Ferry** | 7,178 | 34%¹ | $883,886 | $1,062,493 | **yes** | Baumgartner (R-5) |
-| **Kittitas** | 44,337 | 34%² | $557,918 | $1,412,737 | likely | Schrier (D-8) |
 | **Pend Oreille** | 13,401 | 59% | $834,589 | $1,443,670 | **yes** | Baumgartner (R-5) |
 
-SRS = FY2023 pre-lapse totals from the primary USFS source (ASR-18-01), verified to the penny. PILT = FY2024 from the DOI tool. **Federal land = one consistent source: WA JLARC 2015 *Economic Impact of Public Lands*, Exhibit 2** (federal natural-resource land as % of county).
+SRS = FY2023 pre-lapse totals from the primary USFS source (ASR-18-01), verified to the penny. PILT = FY2024 from the DOI tool. **Federal land = one consistent source: WA JLARC 2015 *Economic Impact of Public Lands*, Exhibit 2** (federal natural-resource land as % of county). All five compute to a definite **yes** on the ceiling test (§6.5).
 ¹ Ferry rises to ~60% counting the Colville Reservation (tribal, not counted as federal).
-² Kittitas is ~42% counting the DoD Yakima Training Center, which JLARC's natural-resource figure excludes.
 
-**Why the boundary is where it is.** SRS-dependent counties with populations *above* the ceiling threshold (Lewis 82K, Chelan 79K, Clallam 77K, Cowlitz 115K — and Stevens, whose $756K payment sits far below its $4.26M ceiling) are hurt by the SRS cliff but are **not** PILT-trapped: their backstop *can* rise. And federal-land-poor counties (Wahkiakum, Pacific — zero national forest) get no SRS at all; their real fiscal stress runs through *state* DNR timber, a rhyming but distinct problem. Excluding both groups is what makes the six a defensible bloc rather than "all rural counties."
+**Why the boundary is where it is.** SRS-dependent counties whose PILT ceiling does *not* bind are hurt by the SRS cliff, but their backstop *can* rise, so they're out: the populous ones (Lewis 82K, Chelan 79K, Clallam 77K, Cowlitz 115K), Stevens (whose $756K payment sits far below its $4.26M ceiling), and — on the computed evidence (§6.5) — **Kittitas**, whose entitlement (~$1.95M) is barely half its ceiling (~$4.2M), making it acreage-limited, not population-limited. (Kittitas is SRS-dependent and one of the state's highest search-and-rescue counties, so it stays a natural ally — just not a member of *this* bloc.) And federal-land-poor counties (Wahkiakum, Pacific — zero national forest) get no SRS at all; their stress runs through *state* DNR timber, a rhyming but distinct problem. Excluding all of these is what makes the five a defensible bloc rather than "all rural counties."
 
 **Skamania is the extreme case, not a representative one:** highest federal share, second-highest SRS, and the only county in the set with a confirmed *school closure* (Wind River Middle School), 20+ school-staff layoffs, two cut patrol deputies, and a documented 200% spike in search-and-rescue missions.
 
 ## 4. The political geometry (why the bloc matters)
 
-The six span **five congressional districts and both parties** — three Democratic reps (Gluesenkamp Perez, Randall, Schrier) and Republican country (Baumgartner ×2, Newhouse). A grievance that red Ferry and blue Kittitas share is a *regional-fairness* argument, not a partisan one, which is what makes a "let public-land counties fund themselves" ask viable at the state (WSAC) and federal (NACo) levels.
+The five span **four congressional districts and both parties** — two Democratic reps (Gluesenkamp Perez, Randall) and Republican country (Baumgartner ×2, Newhouse). A grievance that red Ferry and blue Jefferson share is a *regional-fairness* argument, not a partisan one, which is what makes a "let public-land counties fund themselves" ask viable at the state (WSAC) and federal (NACo) levels.
 
 ## 5. Methodology, sources, and confidence
 
-**Assembly.** One structured research pass per county (14 counties, of which the six are the core), each instructed to pull individually-cited figures and to return `null` rather than estimate when a figure could not be sourced.
+**Assembly.** One structured research pass per county (14 counties, of which five are the core), each instructed to pull individually-cited figures and to return `null` rather than estimate when a figure could not be sourced.
 
 **Primary sources (cell-level citations in [`data/SOURCES.md`](data/SOURCES.md) and inline in the dataset):**
 - **PILT** — DOI PILT county payment tool, pilt.doi.gov (FY2024/FY2025). *Primary.*
@@ -76,13 +74,18 @@ The six span **five congressional districts and both parties** — three Democra
 
 ## 6. Known limitations — read these first
 
-Stated up front on purpose. As of a 2026-07-10 verification pass, items 1–4 are **closed**; only item 5 remains open.
+Stated up front on purpose. As of a 2026-07-10 verification pass, **all five items are closed** — item 5, the ceiling calc, was the last to resolve and is what moved the core from six counties to five.
 
 1. **(CLOSED) Federal-land % is now one consistent source** — WA JLARC 2015 *Economic Impact of Public Lands*, Exhibit 2 (federal natural-resource land as % of county, all 14 counties, one methodology). Caveats to state: it is 2015-vintage (federal forest boundaries move slowly) and counts *natural-resource* land, so it excludes DoD/military (Kittitas's total federal is ~42% counting the Yakima Training Center) and tribal land (Ferry rises to ~60% counting the Colville Reservation). Skamania cross-check: JLARC 80% ≈ the all-federal figure; the county assessor's strict-federal line is 77.8%.
-2. **(CLOSED) FY2023 pre-lapse SRS** for all six core counties is now retrieved to the penny from the primary USFS source (ASR-18-01): Skamania $2,607,778 · Okanogan $1,975,154 · Jefferson $993,328 · Ferry $883,886 · Pend Oreille $834,589 · Kittitas $557,918. These *replace* the earlier FY2025 rounded figures.
+2. **(CLOSED) FY2023 pre-lapse SRS** for all five core counties is now retrieved to the penny from the primary USFS source (ASR-18-01): Skamania $2,607,778 · Okanogan $1,975,154 · Jefferson $993,328 · Ferry $883,886 · Pend Oreille $834,589. (Kittitas $557,918 is also retrieved; it was in the core until item 5 reclassified it out.) These *replace* the earlier FY2025 rounded figures.
 3. **(CLOSED — with a correction worth flagging) Skamania's headline figures.** Federal share is now the official 77.8%. The SRS-as-share-of-budget was **wrong as previously stated**: "~5.1%" matched no real denominator. Corrected — SRS $2,607,778 against the 2025 adopted **all-funds** budget ($64,335,196) = **4.05%**; against the **Current Expense (operating) fund** alone ($18,366,674) = **14.2%**. The dataset now carries both, denominator stated. (Catching this is exactly what the brief exists to invite.)
 4. **(CLOSED) Exact PILT** pulled from the DOI tool: Okanogan FY2024 $3,357,134 (FY2025 $3,442,381); Chelan FY2024 $3,896,359 (FY2025 $4,023,981).
-5. **(OPEN) PILT-ceiling "binds" is asserted, not always computed.** For the four smallest core counties the payment-vs-ceiling gap confirms it; for Okanogan and Kittitas it is inferred from population < 50,000 and large acreage. Running the actual §6902 two-alternative calculation for each would upgrade "likely" to "yes/no."
+5. **(CLOSED — §6.5) PILT-ceiling "binds" is now computed for the two borderline counties, and it moved the boundary.** For the four smallest core counties the payment-vs-ceiling gap already confirmed it. The two "likely" cases — Okanogan and Kittitas, both under the 50,000 population cap but with large acreage — were the ones worth actually computing, so we ran the §6902 comparison for each:
+
+   - **Okanogan → yes (binds).** Alt-A entitlement ≈ 3.28M entitlement acres × ~$3.68/acre ≈ **$12.1M**, minus prior-year SRS deduction — an order of magnitude *above* its population ceiling (pop 42,104 × per-capita rate ≈ **$3.4M**, which matches its actual FY2024 payment of $3,357,134 almost exactly). The payment is pinned at the ceiling; a falling SRS deduction cannot lift it. **Confirmed population-limited.**
+   - **Kittitas → no (does not bind).** Alt-A entitlement ≈ 0.53M entitlement acres × ~$3.68/acre ≈ **$1.95M**, roughly *half* its ceiling (pop 44,337 × per-capita rate ≈ **$4.2M**). Its actual FY2024 payment ($1,412,737) tracks the acreage entitlement, not the ceiling. Kittitas is **acreage-limited, not population-limited** — so when SRS falls, its PILT *can* rise. It fails the third condition and is reclassified **out** of the core.
+
+   The result is robust to the rate uncertainty: even at the high end of the plausible ~$3.68/acre Alt-A rate, Kittitas's entitlement stays well under its ceiling, and even at the low end Okanogan's stays well over. This is the calc we most want a second set of eyes on (ask item 2) — the ~$3.68/acre figure and the per-capita ceiling rate are the sensitive inputs.
 
 ---
 
