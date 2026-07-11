@@ -122,17 +122,12 @@
 <div class="pick" id="pick"></div>
 
 <section class="card">
+  <div class="step">Pinch 1 · The land lock</div>
   <div class="hero">
     <div><div class="num" id="heroFed">—</div><div class="cap" id="heroFedCap">of the county is federal land</div></div>
     <div class="mid">→</div>
     <div><div class="num zero">$0</div><div class="cap">of it can be taxed locally</div></div>
   </div>
-  <div class="hero-a" id="heroA"></div>
-</section>
-
-<section class="card">
-  <div class="step">Pinch 1 · The land lock</div>
-  <h3 id="p1h"></h3>
   <div class="bar g"><span id="p1bar"></span></div>
   <div class="barlab"><span>taxable land (the sliver)</span><span id="p1lab"></span></div>
   <p id="p1p"></p>
@@ -230,18 +225,16 @@ function sel(i){ cur=i; render();
 function render(){
   const c=COUNTIES[cur];
   const hole = c.srs23!=null && c.srsFall!=null ? c.srs23-c.srsFall : c.srs23;
-  // hero
+  // pinch 1 — the land lock (hero comparison + sliver bar + one merged sentence)
   $("heroFed").textContent = c.fedPct+"%";
   $("heroFedCap").textContent = "of "+c.n+" County is federal land";
-  $("heroA").innerHTML = c.fedPct>=30
-    ? "Federal land is untaxable — and it's most of the county. So "+c.n+" runs schools, roads and a sheriff on the taxes from the <em>"+(100-c.fedPct)+"% that's left</em>, plus federal checks that keep shrinking."
-    : c.srs23>0 ? "Its federal forest is smaller, but it still leans on the same timber checks that Congress keeps letting lapse."
-    : "It has almost no national forest, so it isn't in the federal timber-money trap — its squeeze runs through <em>state</em> timber instead.";
-  // pinch 1
-  $("p1h").textContent = c.fedPct+"% of the county is untaxable federal land.";
   $("p1bar").style.width = (100-c.fedPct)+"%";
   $("p1lab").innerHTML = "<b>"+c.fedPct+"%</b> federal · "+c.pubPct+"% public";
-  $("p1p").innerHTML = "The property-tax base is only the <span class='fig'>"+(100-c.fedPct)+"%</span> that isn't federal. The forest, the views, the trails people drive hours to reach — they pay nothing in local tax.";
+  $("p1p").innerHTML = c.fedPct>=30
+    ? "Federal land can't be taxed, and it's most of the county. So "+c.n+" funds its schools, roads and sheriff from just the <span class='fig'>"+(100-c.fedPct)+"%</span> that isn't federal. The forest, the views, the trails people drive hours to reach pay nothing in local tax. To fill the gap the county leans on federal checks, and those keep shrinking, which is Pinch 2 and Pinch 3."
+    : c.srs23>0
+      ? "Only <span class='fig'>"+c.fedPct+"%</span> of "+c.n+" is federal, so the land lock is looser here, but it still leans on the same national-forest timber checks that Congress keeps letting lapse (Pinch 2 and Pinch 3)."
+      : "Barely any of "+c.n+" is federal, so it escapes this trap. Its squeeze runs through <em>state</em> timber instead, not the federal checks in Pinch 2 and Pinch 3.";
   // pinch 2
   if(c.srs23>0){
     $("p2h").textContent = "The timber check fell off a cliff.";
