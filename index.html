@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Triple Pinch — why a county rich in land is broke in cash</title>
+<!--
+  Open Gorge data project · OpenGorge.org
+  Canonical, sourced data + methodology: data/counties.json and VALIDATION-BRIEF.md.
+  The county figures below are a snapshot of that dataset embedded for a self-contained page
+  (so it works opened directly as a file). If you edit counties.json, regenerate COUNTIES here.
+  The population slider is an ILLUSTRATIVE teaching device (federal acres per resident); it does
+  not compute PILT — the real formula is in the brief. All dollar figures are real and sourced.
+-->
+<style>
+  :root{
+    --bg:#0b0805; --bg2:#140d07; --panel:#17100a; --line:#3a2a17;
+    --amber:#ffb000; --amber-bright:#ffcf6b; --amber-dim:#a9741f; --ink:#f4d9a6;
+    --red:#ff5a3c; --green:#7dd66b; --mut:#8a6a3e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"DejaVu Sans Mono","Courier New",ui-monospace,monospace;
+    line-height:1.5;-webkit-font-smoothing:none}
+  body{max-width:820px;margin:0 auto;padding:22px 18px 70px;position:relative;overflow-x:hidden}
+  /* scanlines */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
+    background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.28) 2px 3px);
+    mix-blend-mode:multiply;opacity:.5}
+  a{color:var(--amber-bright);text-decoration:none;border-bottom:1px dotted var(--amber-dim)}
+  h1,h2,h3{font-weight:700;letter-spacing:.02em;margin:0}
+  .glow{text-shadow:0 0 6px rgba(255,176,0,.45)}
+  header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+  .kicker{color:var(--amber-dim);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase}
+  h1{color:var(--amber-bright);font-size:1.5rem;margin:.15em 0 .1em}
+  .sub{color:var(--mut);font-size:.85rem}
+  /* county picker */
+  .pick{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+  .pick button{background:var(--bg2);color:var(--ink);border:1px solid var(--line);
+    padding:5px 9px;font:inherit;font-size:.78rem;cursor:pointer;border-radius:2px}
+  .pick button:hover{border-color:var(--amber-dim);color:var(--amber-bright)}
+  .pick button.on{background:var(--amber);color:#1a1004;border-color:var(--amber);font-weight:700}
+  .pick button.core{box-shadow:inset 0 -2px 0 var(--amber-dim)}
+  .pick .lbl{width:100%;color:var(--mut);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;margin-top:4px}
+  /* hero */
+  .hero{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:18px;margin:14px 0}
+  .hero .q{color:var(--mut);font-size:.95rem}
+  .hero .big{font-size:2.2rem;color:var(--amber-bright);line-height:1.15;margin:.15em 0}
+  .hero .big b{color:#fff}
+  .hero .a{font-size:1.05rem;color:var(--ink);margin-top:.4em}
+  .hero .a em{color:var(--red);font-style:normal;font-weight:700}
+  /* pinch cards */
+  .pinches{display:grid;gap:12px;margin:18px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber-dim);
+    border-radius:3px;padding:14px 16px}
+  .card .n{color:var(--amber-dim);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+  .card h3{color:var(--amber-bright);font-size:1.02rem;margin:.15em 0 .4em}
+  .card p{margin:.3em 0;font-size:.9rem}
+  .card .fig{color:#fff;font-weight:700}
+  .card .drop{color:var(--red);font-weight:700}
+  /* bar viz */
+  .bar{height:20px;background:#241708;border:1px solid var(--line);border-radius:2px;position:relative;overflow:hidden;margin:6px 0}
+  .bar > span{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--amber-dim),var(--amber));display:block}
+  .bar.red > span{background:linear-gradient(90deg,#7a2414,var(--red))}
+  .bar .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
+  .barlab{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut)}
+  /* slider */
+  .slwrap{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px;margin:18px 0}
+  .slwrap h3{color:var(--amber-bright);font-size:1.05rem}
+  .metric{font-size:2.4rem;color:#fff;line-height:1.1;margin:.2em 0}
+  .metric small{font-size:.9rem;color:var(--mut);font-weight:400}
+  input[type=range]{width:100%;accent-color:var(--amber);height:26px}
+  .slrow{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mut);margin-top:-4px}
+  .caption{font-size:.86rem;color:var(--ink);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .caption b{color:var(--amber-bright)}
+  .note{font-size:.72rem;color:var(--mut);font-style:italic;margin-top:8px}
+  /* translation */
+  .trans{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+    border-radius:3px;padding:16px;margin:18px 0;text-align:center}
+  .trans .amt{font-size:1.4rem;color:var(--red);font-weight:700}
+  .trans .eq{font-size:1.05rem;color:var(--ink);margin-top:.3em}
+  .trans .eq b{color:var(--amber-bright)}
+  /* share */
+  .share{background:#0d1410;border:1px solid #244a2a;border-radius:3px;padding:14px 16px;margin:18px 0}
+  .share .lbl{color:var(--green);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+  .share p{margin:.4em 0 0;font-size:.92rem}
+  .share button{margin-top:8px;background:transparent;color:var(--green);border:1px solid #244a2a;
+    padding:4px 10px;font:inherit;font-size:.76rem;cursor:pointer;border-radius:2px}
+  /* expert */
+  .exp-toggle{background:transparent;color:var(--amber-dim);border:1px dotted var(--amber-dim);
+    padding:6px 12px;font:inherit;font-size:.78rem;cursor:pointer;border-radius:2px;margin:6px 0}
+  .exp{display:none;margin-top:12px}
+  .exp.open{display:block}
+  table{width:100%;border-collapse:collapse;font-size:.76rem;margin:6px 0}
+  th,td{border:1px solid var(--line);padding:5px 7px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--amber-dim);font-weight:700;text-transform:uppercase;font-size:.68rem;letter-spacing:.08em}
+  tr.core td:first-child{color:var(--amber-bright);font-weight:700}
+  footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.74rem}
+  @media (max-width:520px){.hero .big{font-size:1.7rem}.metric{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Open Gorge · Data in the public interest</div>
+  <h1 class="glow">The Triple Pinch</h1>
+  <div class="sub">Why a Washington county can be rich in land and broke in cash — pick a county and see.</div>
+</header>
+
+<div class="pick" id="pick"></div>
+
+<section class="hero">
+  <div class="q" id="hero-q"></div>
+  <div class="big" id="hero-big"></div>
+  <div class="a" id="hero-a"></div>
+</section>
+
+<div class="pinches">
+  <div class="card">
+    <div class="n">Pinch 1 · The land lock</div>
+    <h3 id="p1h"></h3>
+    <div class="bar"><span id="p1bar"></span></div>
+    <div class="barlab"><span>taxable land</span><span id="p1lab"></span></div>
+    <p id="p1p"></p>
+  </div>
+  <div class="card">
+    <div class="n">Pinch 2 · The timber cliff</div>
+    <h3 id="p2h"></h3>
+    <div class="bar"><span id="p2bar1"></span></div>
+    <div class="barlab"><span>2023 timber check</span><span id="p2v1"></span></div>
+    <div class="bar red"><span id="p2bar2"></span></div>
+    <div class="barlab"><span>after Congress let it lapse</span><span id="p2v2"></span></div>
+    <p id="p2p"></p>
+  </div>
+  <div class="card">
+    <div class="n">Pinch 3 · The backstop that couldn't rise</div>
+    <h3 id="p3h"></h3>
+    <p id="p3p"></p>
+    <p class="note">The federal government pays "rent" (PILT) for the untaxable land. By law it's capped by <b>how many people live here</b>, not how much land there is — so when the timber check fell, the rent barely moved.</p>
+  </div>
+</div>
+
+<section class="slwrap">
+  <h3>Why you're paid for your people, not your land</h3>
+  <div class="metric"><span id="apr">—</span> <small>acres of federal land per resident</small></div>
+  <input type="range" id="slider" min="2000" max="60000" step="500" value="12000">
+  <div class="slrow"><span>2,000 people</span><span id="slnow">this county</span><span>60,000</span></div>
+  <div class="caption" id="slcap"></div>
+  <div class="note">Illustrative: PILT pays counties by population, so a county with a huge federal footprint and few residents is compensated for a sliver of its actual land. Drag the population up and watch the acres-per-person fall. (This teaches the mechanism; it does not compute a PILT payment — the exact formula is in the brief.)</div>
+</section>
+
+<section class="trans">
+  <div class="kicker" style="color:var(--amber-dim)">What the lost timber money actually was</div>
+  <div class="amt" id="tramt"></div>
+  <div class="eq" id="treq"></div>
+</section>
+
+<section class="share">
+  <div class="lbl">Share this — one sentence for the kitchen-table conversation</div>
+  <p id="sharep"></p>
+  <button id="sharebtn">Copy</button>
+</section>
+
+<button class="exp-toggle" id="expbtn">▸ Show the sourced numbers (expert view)</button>
+<div class="exp" id="exp">
+  <table id="exptable"></table>
+  <p class="note">Federal land: WA JLARC 2015 <i>Economic Impact of Public Lands</i>, Exhibit 2 (federal natural-resource land as % of county). SRS: USFS ASR-18-01 (FY2023). PILT: DOI PILT tool (FY2024). Population: U.S. Census / WA OFM. Full methodology, sources, and known limitations: <a href="VALIDATION-BRIEF.md">the validation brief</a>. Data: <a href="data/counties.json">counties.json</a>.</p>
+</div>
+
+<footer>
+  A project of <a href="https://www.opengorge.org">Open Gorge</a>. The numbers are real and sourced; the argument is yours to check.
+  Draft — pending external review. <span id="stamp"></span>
+</footer>
+
+<script>
+/* ---- embedded snapshot of data/counties.json (canonical file governs) ---- */
+const COUNTIES = [
+  {n:"Skamania",core:1,pop:12150,fedPct:80,pubPct:89,fedAcres:847012,srs23:2607778,srsFall:308000,pilt24:485632,pilt25:702657,rep:"Gluesenkamp Perez (D-3)",impact:"Wind River Middle School closed; 20+ school staff and 2 deputies cut."},
+  {n:"Okanogan",core:1,pop:42104,fedPct:47,pubPct:58,fedAcres:1568945,srs23:1975154,srsFall:178200,pilt24:3357134,pilt25:3442381,rep:"Newhouse (R-4)",impact:"$2.5M budget hole; Public Works to lay off 7."},
+  {n:"Jefferson",core:1,pop:33825,fedPct:61,pubPct:80,fedAcres:703279,srs23:993328,srsFall:235600,pilt24:1924619,pilt25:2021851,rep:"Randall (D-6)",impact:"705,000 federal acres, 34,000 people; payment fell 71%."},
+  {n:"Ferry",core:1,pop:7178,fedPct:34,pubPct:37,fedAcres:485198,srs23:883886,srsFall:179500,pilt24:1062493,pilt25:null,rep:"Baumgartner (R-5)",impact:"Tiniest county in the bloc; payment fell 76%."},
+  {n:"Kittitas",core:1,pop:44337,fedPct:34,pubPct:66,fedAcres:494931,srs23:557918,srsFall:null,pilt24:1412737,pilt25:null,rep:"Schrier (D-8)",impact:"Also one of WA's highest search-and-rescue counties."},
+  {n:"Pend Oreille",core:1,pop:13401,fedPct:59,pubPct:63,fedAcres:530204,srs23:834589,srsFall:332800,pilt24:1443670,pilt25:null,rep:"Baumgartner (R-5)",impact:"~$250K of SRS ≈ 3% of the road fund; payment fell 53%."},
+  {n:"Lewis",core:0,pop:82149,fedPct:31,pubPct:38,fedAcres:480457,srs23:1797901,srsFall:276153,pilt24:890218,pilt25:null,rep:"Gluesenkamp Perez (D-3)",impact:"SRS fell 85%; road repairs on ~1,200 mi delayed."},
+  {n:"Chelan",core:0,pop:79074,fedPct:81,pubPct:85,fedAcres:1516391,srs23:1341494,srsFall:null,pilt24:3896359,pilt25:4023981,rep:"Schrier (D-8)",impact:"Roads/NR −$579K; three school districts −$393K."},
+  {n:"Clallam",core:0,pop:77155,fedPct:46,pubPct:61,fedAcres:512570,srs23:null,srsFall:170200,pilt24:1346072,pilt25:null,rep:"Randall (D-6)",impact:"Payment fell 79%; high search-and-rescue load (Olympic)."},
+  {n:"Stevens",core:0,pop:46445,fedPct:18,pubPct:28,fedAcres:283242,srs23:367673,srsFall:null,pilt24:755907,pilt25:null,rep:"Baumgartner (R-5)",impact:"SRS-dependent, but population above the PILT ceiling."},
+  {n:"Klickitat",core:0,pop:22735,fedPct:4,pubPct:14,fedAcres:42468,srs23:null,srsFall:9304,pilt24:137607,pilt25:null,rep:"Newhouse (R-4)",impact:"Low federal-forest share; modest SRS exposure (~$50K)."},
+  {n:"Cowlitz",core:0,pop:114500,fedPct:5,pubPct:18,fedAcres:34908,srs23:123731,srsFall:null,pilt24:41675,pilt25:null,rep:"Gluesenkamp Perez (D-3)",impact:"Modest SRS; population far above the ceiling."},
+  {n:"Pacific",core:0,pop:23365,fedPct:3,pubPct:19,fedAcres:16413,srs23:0,srsFall:0,pilt24:8661,pilt25:null,rep:"Gluesenkamp Perez (D-3)",impact:"No national forest → no SRS. Stress runs through state timber."},
+  {n:"Wahkiakum",core:0,pop:4422,fedPct:2,pubPct:26,fedAcres:2940,srs23:0,srsFall:0,pilt24:0,pilt25:null,rep:"Gluesenkamp Perez (D-3)",impact:"All-department layoffs — but from state timber, not federal SRS."}
+];
+const TEACHER=75000, DEPUTY=90000;
+let cur=0;
+
+const $=id=>document.getElementById(id);
+const usd=n=> n==null? "not yet pulled" : "$"+Math.round(n).toLocaleString();
+const usdK=n=> n==null? "—" : "$"+(n>=1e6? (n/1e6).toFixed(2)+"M" : Math.round(n/1e3)+"K");
+
+function buildPick(){
+  const p=$("pick");
+  const lab=document.createElement("div"); lab.className="lbl"; lab.textContent="The six counties in all three traps:";
+  p.appendChild(lab);
+  COUNTIES.forEach((c,i)=>{ if(!c.core) return;
+    const b=document.createElement("button"); b.textContent=c.n; b.className="core"; b.dataset.i=i;
+    b.onclick=()=>sel(i); p.appendChild(b); });
+  const lab2=document.createElement("div"); lab2.className="lbl"; lab2.textContent="Other public-land counties (for comparison):";
+  p.appendChild(lab2);
+  COUNTIES.forEach((c,i)=>{ if(c.core) return;
+    const b=document.createElement("button"); b.textContent=c.n; b.dataset.i=i;
+    b.onclick=()=>sel(i); p.appendChild(b); });
+}
+function sel(i){ cur=i; render();
+  document.querySelectorAll("#pick button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i)); }
+
+function render(){
+  const c=COUNTIES[cur];
+  // hero
+  $("hero-q").textContent = c.n+" County is "+c.fedPct+"% federal land.";
+  $("hero-big").innerHTML = "Guess how much of it the county can tax:<br><b>0%.</b>";
+  const hole = c.srs23!=null && c.srsFall!=null ? c.srs23-c.srsFall : c.srs23;
+  $("hero-a").innerHTML = c.fedPct>=30
+    ? "None of it. Federal land is untaxable — and it's most of the county. So "+c.n+" runs schools, roads and a sheriff on the taxes from the <em>"+(100-c.fedPct)+"% that's left</em>, plus federal checks that keep shrinking."
+    : c.srs23>0 ? "Its federal forest is smaller, but it still leans on the same timber checks that Congress keeps letting lapse."
+    : "It has almost no national forest, so it isn't in the federal timber-money trap — its squeeze runs through <em>state</em> timber instead.";
+  // pinch 1
+  $("p1h").textContent = c.fedPct+"% of the county is untaxable federal land.";
+  $("p1bar").style.width = (100-c.fedPct)+"%";
+  $("p1lab").textContent = c.fedPct+"% federal · "+c.pubPct+"% public";
+  $("p1p").innerHTML = "The property-tax base is the <span class='fig'>"+(100-c.fedPct)+"%</span> that isn't federal. Everything else — the forest, the views, the trails people drive hours to reach — pays nothing in local tax.";
+  // pinch 2
+  if(c.srs23>0){
+    $("p2h").textContent = "The timber check fell off a cliff.";
+    const mx=c.srs23;
+    $("p2bar1").style.width="100%"; $("p2v1").innerHTML="<span class='fig'>"+usd(c.srs23)+"</span>";
+    if(c.srsFall!=null){ $("p2bar2").style.width=Math.max(2,100*c.srsFall/mx)+"%";
+      $("p2v2").innerHTML="<span class='drop'>"+usd(c.srsFall)+"</span>"; }
+    else { $("p2bar2").style.width="8%"; $("p2v2").innerHTML="<span class='drop'>a fraction</span>"; }
+    const pct = c.srsFall!=null? Math.round(100*(1-c.srsFall/c.srs23)) : null;
+    $("p2p").innerHTML = "Secure Rural Schools — the county's cut of national-forest timber, split between <b>roads and schools</b> — was "+usd(c.srs23)+" in 2023. When Congress let it lapse it dropped"+(pct!=null? " <span class='drop'>"+pct+"%</span>":"")+". "+c.impact;
+  } else {
+    $("p2h").textContent="No national forest, so no timber check.";
+    $("p2bar1").style.width="4%"; $("p2v1").textContent="$0";
+    $("p2bar2").style.width="4%"; $("p2v2").textContent="$0";
+    $("p2p").innerHTML=c.impact;
+  }
+  // pinch 3
+  $("p3h").textContent = "The federal 'rent' didn't rise to catch the fall.";
+  if(c.pilt25!=null && c.srs23>0){
+    const move=c.pilt25-c.pilt24;
+    $("p3p").innerHTML = "When "+c.n+" lost about <span class='drop'>"+usd(hole)+"</span> in timber money, its federal rent (PILT) went from "+usd(c.pilt24)+" to "+usd(c.pilt25)+" — a rise of just <span class='fig'>"+usd(move)+"</span>. It was supposed to catch a "+usd(hole)+" fall.";
+  } else if(c.srs23>0){
+    $("p3p").innerHTML = c.n+"'s federal rent (PILT) was "+usd(c.pilt24)+" — and it's capped by population, so it can't climb to replace the lost "+usd(hole)+" in timber money.";
+  } else {
+    $("p3p").innerHTML = c.n+" receives little or no PILT ("+usd(c.pilt24)+"): it has almost no federal land to be compensated for.";
+  }
+  // slider
+  $("slider").value = Math.min(60000, Math.max(2000, Math.round(c.pop/500)*500));
+  updateSlider();
+  // translation
+  if(c.srs23>0){
+    const t=Math.round(hole/TEACHER), d=Math.round(hole/DEPUTY);
+    $("tramt").textContent = usd(hole)+" a year, gone.";
+    $("treq").innerHTML = "Roughly <b>"+t+" teachers</b>, or <b>"+d+" sheriff's deputies</b>, or the upkeep on dozens of miles of rural road — every year.";
+  } else {
+    $("tramt").textContent = "No federal timber money to lose.";
+    $("treq").innerHTML = "This county's fiscal stress runs through <b>state</b> timber and a capped property tax instead.";
+  }
+  // share
+  $("sharep").textContent = shareLine(c);
+  buildExpert();
+  $("stamp").textContent = "Data through FY2024/25.";
+}
+
+function rate(pop){ const p=Math.min(pop,50000);
+  if(p<=5000) return 232.73;
+  return 232.73 + (p-5000)/45000*(93.09-232.73); }
+function updateSlider(){
+  const c=COUNTIES[cur]; const pop=+$("slider").value;
+  const apr = c.fedAcres/pop;
+  $("apr").textContent = apr>=1? apr.toFixed(apr<10?1:0) : apr.toFixed(2);
+  const real = c.fedAcres/c.pop;
+  const at = Math.round((Math.min(pop,60000)-2000)/58000*100);
+  $("slnow").textContent = pop<=c.pop*1.05&&pop>=c.pop*0.95 ? c.n+" is here" : (pop+" people");
+  const bigCity = (c.fedAcres/500000).toFixed(2);
+  $("slcap").innerHTML = "At "+pop.toLocaleString()+" residents, every person is 'backed' by <b>"+ (apr>=1?apr.toFixed(apr<10?1:0):apr.toFixed(2)) +" acres</b> of federal land. "+
+    c.n+" really has "+real.toFixed(real<10?1:0)+". Because PILT pays per <b>person</b>, that enormous per-person footprint is compensated as if it were tiny. A dense metro county has a fraction of an acre each — so its backstop has room to grow. "+c.n+" doesn't.";
+}
+
+function shareLine(c){
+  if(c.srs23>0){
+    const hole = c.srsFall!=null? c.srs23-c.srsFall : c.srs23;
+    return "“"+c.n+" County, WA is "+c.fedPct+"% untaxable federal land. When Congress let its timber funding lapse, it lost about "+usd(hole)+" a year — and the federal 'rent' (PILT) is capped by our small population, so it can't rise to make up for it. That's why the school closed / the roads wait / the deputy was cut.”  — opengorge.org";
+  }
+  return "“"+c.n+" County, WA is "+c.pubPct+"% public land on a capped property tax — a squeeze that runs through state timber, not the federal SRS trap.”  — opengorge.org";
+}
+
+function buildExpert(){
+  const rows = COUNTIES.map(c=>{
+    const hole = c.srs23!=null&&c.srsFall!=null? c.srs23-c.srsFall:null;
+    return "<tr class='"+(c.core?"core":"")+"'><td>"+c.n+(c.core?" ▸":"")+"</td>"+
+      "<td>"+c.pop.toLocaleString()+"</td><td>"+c.fedPct+"%</td>"+
+      "<td>"+usdK(c.srs23)+"</td><td>"+usdK(c.pilt24)+"</td>"+
+      "<td>"+(hole!=null?usdK(hole):"—")+"</td></tr>";
+  }).join("");
+  $("exptable").innerHTML =
+    "<tr><th>County</th><th>Pop.</th><th>Federal</th><th>SRS &#39;23</th><th>PILT &#39;24</th><th>Lost</th></tr>"+rows;
+}
+
+$("slider").addEventListener("input",updateSlider);
+$("expbtn").onclick=()=>{ const e=$("exp"); e.classList.toggle("open");
+  $("expbtn").textContent=(e.classList.contains("open")?"▾ Hide":"▸ Show")+" the sourced numbers (expert view)"; };
+$("sharebtn").onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText(shareLine(COUNTIES[cur]));
+  $("sharebtn").textContent="Copied ✓"; setTimeout(()=>$("sharebtn").textContent="Copy",1500); };
+
+buildPick(); sel(0);
+</script>
+</body>
+</html>
