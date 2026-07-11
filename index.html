@@ -30,6 +30,10 @@
   h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;color:var(--forest)}
   header{margin-bottom:8px}
   .kicker{color:var(--forest2);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .draft{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--red-bg);
+    border:1px solid var(--red);border-radius:8px;padding:9px 13px;margin:0 0 16px;font-size:.85rem;color:#7a2f1e}
+  .draft b{font-family:var(--serif);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;
+    color:var(--red);background:#fff;border:1px solid var(--red);border-radius:4px;padding:2px 7px;font-weight:700}
   h1{font-size:2.05rem;line-height:1.12;margin:.18em 0 .12em}
   .sub{color:var(--muted);font-size:1rem}
   /* county tabs */
@@ -118,6 +122,11 @@
   <h1>The Triple Pinch</h1>
   <div class="sub">Why a Washington county can be rich in land and broke in cash. Pick a county and follow the money.</div>
 </header>
+
+<div class="draft">
+  <b>Draft</b>
+  <span>Working version, pending independent methodology review. Figures are sourced (see <a href="VALIDATION-BRIEF.md">the validation brief</a>) but not yet externally validated. Feedback welcome.</span>
+</div>
 
 <div class="pick" id="pick"></div>
 
