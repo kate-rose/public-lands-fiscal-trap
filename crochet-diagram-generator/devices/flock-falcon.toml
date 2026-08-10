@@ -1,0 +1,29 @@
+# Device model sheet — one file per device/case style.
+# Filled in by Claude from an uploaded manufacturer spec sheet, a product
+# page, or your own tape measure; the generator only reads this file.
+# Dimensions below are PLACEHOLDERS — confirm before crocheting.
+
+[device]
+name = "Flock Safety Falcon"
+category = "ALPR camera"
+nickname = "falcon"          # used in output filenames
+
+[face]                        # the surface the chart covers (front/top)
+shape = "stadium"             # circle | stadium | rounded_rect | rect_rows
+length_in = 0.0               # TODO: from spec sheet or measurement
+width_in = 0.0                # TODO
+notes = "lens window: decide whether to leave an opening or applique over it"
+
+[body]
+depth_in = 0.0                # how far the sides wrap back from the face
+taper = "none"                # none | slight — affects side rounds later
+
+[cozy]
+ease_pct = 0.0                # 0 = exact face size; negative = snug grip
+default_stitch = "sc"
+closure = "open back"         # open back | drawstring | button tab
+
+[source]
+url = ""                      # where the dims came from — always cite
+retrieved = ""                # YYYY-MM-DD
+confidence = "placeholder"    # placeholder | manufacturer | measured
