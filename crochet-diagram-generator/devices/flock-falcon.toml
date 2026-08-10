@@ -1,7 +1,7 @@
 # Device model sheet — one file per device/case style.
 # Filled in by Claude from an uploaded manufacturer spec sheet, a product
 # page, or your own tape measure; the generator only reads this file.
-# Dimensions below are PLACEHOLDERS — confirm before crocheting.
+# Face DIMENSIONS still pending — confirm before crocheting.
 
 [device]
 name = "Flock Safety Falcon"
@@ -9,10 +9,17 @@ category = "ALPR camera"
 nickname = "falcon"          # used in output filenames
 
 [face]                        # the surface the chart covers (front/top)
-shape = "stadium"             # circle | stadium | rounded_rect | rect_rows
-length_in = 0.0               # TODO: from spec sheet or measurement
+shape = "stadium"             # confirmed from spec-sheet product photo:
+                              # vertically elongated pill, fully rounded ends
+length_in = 0.0               # TODO: from tech-specs page or tape measure
 width_in = 0.0                # TODO
-notes = "lens window: decide whether to leave an opening or applique over it"
+notes = """
+Head-on the face reads roughly 2:1 to 2.5:1 tall:wide, but the spec-sheet
+photo is angled — rough estimate only, do not generate from it.
+Lens + IR cluster sits in the upper third of the face, maker's logo in the
+lower third: a natural spot for an applique (the flower placement on the
+reference cozy lands right over the lens cluster).
+"""
 
 [body]
 depth_in = 0.0                # how far the sides wrap back from the face
@@ -24,6 +31,8 @@ default_stitch = "sc"
 closure = "open back"         # open back | drawstring | button tab
 
 [source]
-url = ""                      # where the dims came from — always cite
-retrieved = ""                # YYYY-MM-DD
+url = "https://www.flocksafety.com"
+document = "Flock Safety Falcon® License Plate Reading (LPR) Camera spec sheet, page 1 (uploaded by Kate)"
+retrieved = "2026-08-10"
 confidence = "placeholder"    # placeholder | manufacturer | measured
+                              # shape: confirmed · dimensions: still placeholder
