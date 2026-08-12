@@ -4,7 +4,12 @@ A generator that turns **object dimensions + your gauge** into an
 **easy-to-read crochet symbol chart** (plus a written pattern) for the
 front/top face of a cozy — so covering a strange object at the right size
 is a matter of measuring, not guessing. Working name `cozychart`; rename at
-will. Lives in its own directory so it can graduate to its own repo.
+will.
+
+This is the toolkit behind an adversarial art project — crocheted cozies
+for surveillance cameras and other strange devices. The tool's whole job
+is making the diagram fit the object and read like a published chart; the
+art is yours.
 
 ## The loop it supports
 
@@ -23,9 +28,11 @@ sides, so the face chart is the part that has to be dimensionally right.
 ## Recommended approach
 
 **A small Python CLI + data files in a repo, operated through Claude
-sessions** — the same shape as the other Open Gorge projects. No server,
-nothing to deploy or maintain; every generated pattern is a committed,
-versioned file you can print or publish.
+sessions** — the same repo-plus-CLI shape as your other Claude-driven
+projects, but deliberately standalone: this repo shares nothing (history,
+references, hosting) with any other project. No server, nothing to deploy
+or maintain; every generated pattern is a committed, versioned file you
+can print or publish.
 
 The division of labor that makes this work:
 
@@ -46,7 +53,7 @@ part you actually need — test diagrams for real objects.
 ## Layout (target)
 
 ```
-crochet-diagram-generator/
+.
 ├── README.md            ← this plan
 ├── devices/             ← model sheets, one TOML per device (stdlib-readable)
 │   └── flock-falcon.toml     (placeholder dims — to fill from spec sheet)
@@ -154,3 +161,5 @@ physical swatch settles the exact phrasing.
    rounded-rect.
 3. **US terms** assumed throughout — right?
 4. **Name** — `cozychart` is a working title; happy to rename before P1.
+5. **License**, before the repo ever goes public — e.g. MIT for the code,
+   CC BY-NC-SA for released patterns.
